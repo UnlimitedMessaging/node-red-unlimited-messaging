@@ -1,0 +1,37 @@
+[
+  {
+    "id": "um-example-inject",
+    "type": "inject",
+    "name": "Say hello",
+    "props": [
+      { "p": "payload" },
+      { "p": "recipient", "v": "+33612345678", "vt": "str" }
+    ],
+    "payload": "Hello from Node-RED",
+    "payloadType": "str",
+    "x": 130,
+    "y": 80,
+    "wires": [["um-example-send"]]
+  },
+  {
+    "id": "um-example-send",
+    "type": "unlimited-messaging-send",
+    "name": "",
+    "server": "",
+    "recipient": "",
+    "text": "",
+    "x": 340,
+    "y": 80,
+    "wires": [["um-example-debug"]]
+  },
+  {
+    "id": "um-example-debug",
+    "type": "debug",
+    "name": "API response",
+    "active": true,
+    "complete": "payload",
+    "x": 540,
+    "y": 80,
+    "wires": []
+  }
+]

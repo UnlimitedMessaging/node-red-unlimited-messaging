@@ -1,0 +1,46 @@
+{
+  "name": "@unlimited-messaging/node-red",
+  "version": "0.1.0",
+  "description": "Node-RED nodes for Unlimited Messaging: send WhatsApp messages, emails and SMS from your own number, mailbox and Android phone, in one API request.",
+  "keywords": [
+    "node-red",
+    "whatsapp",
+    "sms",
+    "email",
+    "sms-gateway",
+    "whatsapp-api",
+    "notifications",
+    "unlimited-messaging"
+  ],
+  "homepage": "https://unlimitedmessaging.app?utm_source=node-red&utm_medium=package&utm_campaign=node_red",
+  "bugs": "https://github.com/UnlimitedMessaging/node-red-unlimited-messaging/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/UnlimitedMessaging/node-red-unlimited-messaging.git"
+  },
+  "license": "MIT",
+  "author": "Unlimited Messaging <contact@unlimitedmessaging.app>",
+  "files": [
+    "nodes",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "node-red": {
+    "version": ">=3.0.0",
+    "nodes": {
+      "unlimited-messaging-config": "nodes/unlimited-messaging-config.js",
+      "unlimited-messaging-send": "nodes/unlimited-messaging-send.js"
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

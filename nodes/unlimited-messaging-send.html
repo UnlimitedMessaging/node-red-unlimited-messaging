@@ -1,0 +1,89 @@
+<script type="text/javascript">
+  RED.nodes.registerType('unlimited-messaging-send', {
+    category: 'network',
+    color: '#25D366',
+    defaults: {
+      name: { value: '' },
+      server: { value: '', type: 'unlimited-messaging-config', required: true },
+      recipient: { value: '' },
+      text: { value: '' },
+      accountId: { value: '' },
+      subject: { value: '' },
+      html: { value: '' },
+      fromName: { value: '' },
+    },
+    inputs: 1,
+    outputs: 1,
+    icon: 'unlimited-messaging.svg',
+    paletteLabel: 'send message',
+    label: function () {
+      return this.name || 'send message';
+    },
+  });
+</script>
+
+<script type="text/html" data-template-name="unlimited-messaging-send">
+  <div class="form-row">
+    <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+    <input type="text" id="node-input-name" placeholder="send message" />
+  </div>
+  <div class="form-row">
+    <label for="node-input-server"><i class="fa fa-key"></i> Account</label>
+    <input type="text" id="node-input-server" />
+  </div>
+  <div class="form-row">
+    <label for="node-input-recipient"><i class="fa fa-user"></i> Recipient</label>
+    <input type="text" id="node-input-recipient" placeholder="+33612345678 or name@example.com" />
+  </div>
+  <div class="form-row">
+    <label for="node-input-text"><i class="fa fa-comment"></i> Text</label>
+    <input type="text" id="node-input-text" placeholder="leave empty to use msg.payload" />
+  </div>
+  <div class="form-row">
+    <label for="node-input-accountId"><i class="fa fa-mobile"></i> Account ID</label>
+    <input type="text" id="node-input-accountId" placeholder="optional: which number, mailbox or phone sends" />
+  </div>
+  <div class="form-row">
+    <label for="node-input-subject"><i class="fa fa-envelope"></i> Subject</label>
+    <input type="text" id="node-input-subject" placeholder="email only" />
+  </div>
+  <div class="form-row">
+    <label for="node-input-fromName"><i class="fa fa-id-card"></i> From name</label>
+    <input type="text" id="node-input-fromName" placeholder="email only" />
+  </div>
+  <div class="form-row">
+    <label for="node-input-html"><i class="fa fa-code"></i> HTML</label>
+    <input type="text" id="node-input-html" placeholder="email only, sent alongside the text" />
+  </div>
+</script>
+
+<script type="text/html" data-help-name="unlimited-messaging-send">
+  <p>Sends a WhatsApp message, an email or an SMS through
+    <a href="https://unlimitedmessaging.app" target="_blank">Unlimited Messaging</a>,
+    from your own WhatsApp number, mailbox or Android phone.</p>
+
+  <h3>Inputs</h3>
+  <dl class="message-properties">
+    <dt>payload <span class="property-type">string | object</span></dt>
+    <dd>A string is used as the text. An object can carry any of the properties below.</dd>
+    <dt class="optional">recipient <span class="property-type">string</span></dt>
+    <dd>Phone number in international format (WhatsApp or SMS) or email address.</dd>
+    <dt class="optional">text <span class="property-type">string</span></dt>
+    <dd>The message text.</dd>
+    <dt class="optional">accountId <span class="property-type">string</span></dt>
+    <dd>The linked account that sends it. Without it, one is picked for the channel.</dd>
+    <dt class="optional">subject, html, fromName <span class="property-type">string</span></dt>
+    <dd>Email only.</dd>
+  </dl>
+  <p>A value on the message wins over the node setting.</p>
+
+  <h3>Outputs</h3>
+  <dl class="message-properties">
+    <dt>payload <span class="property-type">object</span></dt>
+    <dd>The created message, with its <code>id</code> and <code>status</code>.</dd>
+  </dl>
+
+  <h3>Details</h3>
+  <p>To receive messages, add a webhook in the dashboard pointing to an <code>http in</code> node.
+    See the <a href="https://docs.unlimitedmessaging.app" target="_blank">API documentation</a>.</p>
+</script>

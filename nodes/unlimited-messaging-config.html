@@ -1,0 +1,40 @@
+<script type="text/javascript">
+  RED.nodes.registerType('unlimited-messaging-config', {
+    category: 'config',
+    defaults: {
+      name: { value: '' },
+      baseUrl: { value: 'https://api.unlimitedmessaging.app', required: true },
+    },
+    credentials: {
+      apiToken: { type: 'password', required: true },
+    },
+    label: function () {
+      return this.name || 'Unlimited Messaging';
+    },
+  });
+</script>
+
+<script type="text/html" data-template-name="unlimited-messaging-config">
+  <div class="form-row">
+    <label for="node-config-input-name"><i class="fa fa-tag"></i> Name</label>
+    <input type="text" id="node-config-input-name" placeholder="Unlimited Messaging" />
+  </div>
+  <div class="form-row">
+    <label for="node-config-input-apiToken"><i class="fa fa-key"></i> API token</label>
+    <input type="password" id="node-config-input-apiToken" />
+  </div>
+  <div class="form-row">
+    <label for="node-config-input-baseUrl"><i class="fa fa-globe"></i> API URL</label>
+    <input type="text" id="node-config-input-baseUrl" />
+  </div>
+</script>
+
+<script type="text/html" data-help-name="unlimited-messaging-config">
+  <p>Your Unlimited Messaging API token.</p>
+  <p>
+    Create one in the dashboard at
+    <a href="https://app.unlimitedmessaging.app/api" target="_blank">app.unlimitedmessaging.app/api</a>.
+    The free plan needs no credit card.
+  </p>
+  <p>Keep the API URL as is unless you were given another one.</p>
+</script>
