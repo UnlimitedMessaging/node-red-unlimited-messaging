@@ -49,7 +49,7 @@ test('posts the recipient and the payload text with the token', async () => {
   assert.deepStrictEqual(out.payload, { id: 'msg_1', status: 'PENDING' });
 });
 
-test('values on the message win and empty optional fields are left out', async () => {
+test('the payload fills empty fields and never replaces a node setting', async () => {
   let body;
   global.fetch = async (_url, init) => {
     body = JSON.parse(init.body);
@@ -59,7 +59,13 @@ test('values on the message win and empty optional fields are left out', async (
   await run(Send, { server: 'cfg', recipient: '+33600000000', text: 'node text', subject: '' }, {
     payload: { recipient: 'a@example.com', subject: 'Hi' },
   });
-  assert.deepStrictEqual(body, { recipient: 'a@example.com', text: 'node text', subject: 'Hi' });
+  assert.deepStrictEqual(body, { recipient: '+33600000000', text: 'node text', subject: 'Hi' });
+
+  await run(Send, { server: 'cfg', recipient: '+33600000000', accountId: 'acc_1' }, {
+    recipient: 'b@example.com',
+    payload: { recipient: 'a@example.com', accountId: 'acc_2', text: 'from the payload' },
+  });
+  assert.deepStrictEqual(body, { recipient: 'b@example.com', text: 'from the payload', accountId: 'acc_1' });
 });
 
 test('fails without a token or without a recipient', async () => {

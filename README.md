@@ -74,7 +74,14 @@ Requires Node-RED 3.0 or later and Node.js 18 or later.
 
 ## The send message node
 
-Every field can be set on the node or on the incoming message; the message wins.
+Every field is read in this order: `msg.<field>`, then the node setting, then
+`msg.payload.<field>`. What arrives in `msg.payload` (the body of an **http in**
+node, for example) only fills what the node leaves empty: set the recipient and
+the account on the node when they must not change.
+
+> Since 0.2.0. Before, `msg.payload.<field>` won over the node setting: a flow
+> that relied on it leaves that field empty on the node, or sets `msg.<field>`
+> in a **change** node.
 
 | Property | Where | What |
 | --- | --- | --- |
