@@ -75,7 +75,7 @@
     <dt class="optional">subject, html, fromName <span class="property-type">string</span></dt>
     <dd>Email only.</dd>
   </dl>
-  <p>A value on the message wins over the node setting.</p>
+  <p><code>msg.recipient</code>, <code>msg.text</code> and the like win over the node setting. The same fields inside <code>msg.payload</code> only fill what the node leaves empty.</p>
 
   <h3>Outputs</h3>
   <dl class="message-properties">

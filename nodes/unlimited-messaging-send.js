@@ -5,13 +5,21 @@
  * recipient: a phone number goes out on WhatsApp or SMS (whichever account
  * is linked, or the one given in accountId), an email address goes out by
  * email. Every field can come from the node settings or from the message.
+ *
+ * msg.payload is often what a stranger sent (the body of an http in, an MQTT
+ * message): it only fills what the node leaves empty, so it can never
+ * redirect a message or pick another account. msg.recipient and the like are
+ * set by the flow itself, and win.
  */
 const FIELDS = ['recipient', 'text', 'accountId', 'subject', 'html', 'fromName'];
 
 function pick(node, msg, key) {
-  const fromMsg = msg[key] ?? (msg.payload && typeof msg.payload === 'object' ? msg.payload[key] : undefined);
-  const value = fromMsg ?? node[key];
-  return typeof value === 'string' ? value.trim() : value;
+  const payload = msg.payload && typeof msg.payload === 'object' ? msg.payload : {};
+  for (const candidate of [msg[key], node[key], payload[key]]) {
+    const value = typeof candidate === 'string' ? candidate.trim() : candidate;
+    if (value !== undefined && value !== null && value !== '') return value;
+  }
+  return undefined;
 }
 
 module.exports = function (RED) {
@@ -33,7 +41,7 @@ module.exports = function (RED) {
       for (const key of FIELDS) {
         const value = pick(node, msg, key);
         // The API refuses empty optional fields such as an empty subject.
-        if (value !== undefined && value !== null && value !== '') body[key] = value;
+        if (value !== undefined) body[key] = value;
       }
       // A plain string payload is the message text.
       if (!body.text && typeof msg.payload === 'string' && msg.payload.trim()) {
