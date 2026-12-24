@@ -1,6 +1,6 @@
 {
   "name": "@unlimited-messaging/node-red",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Node-RED nodes for Unlimited Messaging: send WhatsApp messages, emails and SMS from your own number, mailbox and Android phone, in one API request.",
   "keywords": [
     "node-red",
