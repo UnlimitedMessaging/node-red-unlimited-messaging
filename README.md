@@ -117,6 +117,16 @@ expect your messages.
 - Status: [status.unlimitedmessaging.app](https://status.unlimitedmessaging.app)
 - Help: [Discord](https://discord.gg/znAGK2nAfb) or contact@unlimitedmessaging.app
 
+## Development
+
+```bash
+npm install
+npm test                 # unit tests
+npm run check:contract   # the nodes still match the public API
+```
+
+`check:contract` compares [contract/uses.json](contract/uses.json), the list of every endpoint and field the nodes use, with the public [openapi.yaml](https://github.com/UnlimitedMessaging/unlimited-messaging-sdk/blob/main/openapi.yaml), and runs the nodes against a fake API to make sure the list is complete. CI runs it on every push and every day. Releasing: bump `version` in `package.json` and push to `main`, the publish workflow does the rest.
+
 ## License
 
 MIT

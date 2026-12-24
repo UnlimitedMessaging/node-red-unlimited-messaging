@@ -1,0 +1,36 @@
+name: CI
+
+# Unit tests, and a check of the nodes against the public API contract
+# (openapi.yaml in the public SDK repository, main branch).
+#
+# Also runs every day: the API changes in another repository, so a field the
+# nodes use can disappear without any commit here. The daily run fails then,
+# before a user's flow does.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "29 6 * * *"
+  workflow_dispatch:
+
+# Least privilege by default: a job that needs more asks for it.
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Syntax
+        run: for f in nodes/*.js contract/*.mjs; do node --check "$f"; done
+      - run: npm test
+      - name: Contract with openapi.yaml
+        run: npm run check:contract

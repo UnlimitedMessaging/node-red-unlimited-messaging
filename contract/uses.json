@@ -1,0 +1,17 @@
+{
+  "$comment": "Everything these nodes use from the public API (openapi.yaml). contract/check.mjs fails when the spec drops or retypes one of these, and when the code uses something not listed here. Keep it in step with nodes/.",
+  "package": "@unlimited-messaging/node-red",
+  "operations": {
+    "POST /message": {
+      "body": {
+        "recipient": { "type": "string" },
+        "text": { "type": "string" },
+        "accountId": { "type": "string" },
+        "subject": { "type": "string" },
+        "html": { "type": "string" },
+        "fromName": { "type": "string" }
+      },
+      "response": { "status": "201", "type": "object" }
+    }
+  }
+}
